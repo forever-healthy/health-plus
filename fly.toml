@@ -1,0 +1,19 @@
+# A Health Plus Server of your own at Fly.io. How to set it up: https://health-plus.io/guide/server/fly/
+# The server is yours: it runs in your Fly.io account, and it holds only an encrypted copy of your library.
+# Put a name of your own in the first line: it becomes the server's address, https://<name>.fly.dev
+app = "my-health-plus-server"
+primary_region = "fra"
+
+[build]
+  image = "ghcr.io/forever-healthy/health-plus-server:latest"
+
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
