@@ -1,0 +1,18 @@
+# A Health Plus Server at Render: what the "Deploy to Render" link sets up.
+# https://render.com/deploy?repo=https://github.com/forever-healthy/health-plus-deploy
+# The server is yours: it runs in your Render account, and it holds only an encrypted copy of your library.
+services:
+  - type: web
+    name: health-plus-server
+    runtime: image
+    image:
+      url: ghcr.io/forever-healthy/health-plus-server:latest
+    plan: starter          # the smallest plan that can have a disk; the free plan cannot
+    healthCheckPath: /status
+    envVars:
+      - key: PORT
+        value: 10000
+    disk:
+      name: health-plus-data
+      mountPath: /data
+      sizeGB: 5            # can be made larger later in Render, never smaller
