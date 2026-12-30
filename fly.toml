@@ -1,7 +1,6 @@
 # A Health Plus Server of your own at Fly.io. How to set it up: https://health-plus.io/guide/server/fly/
 # The server is yours: it runs in your Fly.io account, and it holds only an encrypted copy of your library.
-# The name becomes the server's address, https://<name>.fly.dev. Names at Fly.io are unique: where this one is taken,
-# Fly.io's launch page adds a part of its own, or you put in a name of yours.
+# Fly.io names the app after the repository and may add a part of its own. Its page shows your server's address.
 app = "health-plus-server"
 primary_region = "fra"
 
